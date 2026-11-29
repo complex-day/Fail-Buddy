@@ -5,6 +5,26 @@ import type { Material, Subject } from "@/lib/supabase";
 export function getMockSubjects(): Subject[] {
   return [
     {
+      code: "BE01000011",
+      name: "Mathematics-I",
+      branch: "Common",
+      semester: 1,
+      exam_date: getFutureUTCDateISO(21),
+      passing_target: "23/70 Marks",
+      topper_name: "GTU PYQ Verified",
+      unlocked_by: [],
+    },
+    {
+      code: "BE01000021",
+      name: "Programming for Problem Solving",
+      branch: "Common",
+      semester: 1,
+      exam_date: getFutureUTCDateISO(24),
+      passing_target: "23/70 Marks",
+      topper_name: "GTU PYQ Verified",
+      unlocked_by: [],
+    },
+    {
       code: "3130702",
       name: "Data Structures",
       branch: "CSE",
@@ -222,6 +242,55 @@ export const MOCK_MATERIALS: Material[] = [
     proof_tag: "Asked 5x in GTU External",
     topper_tip:
       "Double-check the Gray Code header `00 01 11 10` before filling minterms — 80% of students lose marks by writing `10 11` instead of `11 10`.",
+    is_must_do: true,
+    is_locked: false,
+  },
+
+  // BE01000011 — Mathematics-I (Sem 1): 2 sample IMPs
+  {
+    id: 15,
+    subject_code: "BE01000011",
+    type: "IMP",
+    unit: 1,
+    question:
+      "State Cayley-Hamilton Theorem and find the inverse of a 3×3 matrix using its characteristic equation.",
+    answer:
+      "• **Cayley-Hamilton Theorem:** Every square matrix satisfies its own characteristic equation $|A - \\lambda I| = 0$.\n• If the characteristic polynomial is $\\lambda^3 - c_1\\lambda^2 + c_2\\lambda - c_3 = 0$, then:\n\n$$A^3 - c_1 A^2 + c_2 A - c_3 I = 0$$\n\n• **Finding $A^{-1}$:** Multiply the matrix equation by $A^{-1}$ (for $c_3 \\neq 0$) to get $A^{-1} = \\frac{1}{c_3}(A^2 - c_1 A + c_2 I)$.",
+    proof_tag: "Asked 6x in GTU External",
+    topper_tip:
+      "Always verify the constant term using $c_1 = \\text{tr}(A)$ and $c_3 = \\det(A)$ before computing $A^2$ — it catches sign errors in 10 seconds.",
+    is_must_do: true,
+    is_locked: false,
+  },
+  {
+    id: 16,
+    subject_code: "BE01000011",
+    type: "IMP",
+    unit: 2,
+    question:
+      "State Leibnitz's Theorem for the nth derivative of a product and apply it to y = e^(ax) sin(bx).",
+    answer:
+      "• **Leibnitz's Theorem:** If $u$ and $v$ have $n$th derivatives, then:\n\n$$(uv)_n = \\binom{n}{0} u_n v + \\binom{n}{1} u_{n-1} v_1 + \\binom{n}{2} u_{n-2} v_2 + \\cdots + \\binom{n}{n} u v_n$$\n\n• For $y = e^{ax}\\sin(bx)$, differentiate twice, substitute $y_2 - 2ay_1 + (a^2 + b^2)y = 0$, and apply Leibnitz's Theorem to obtain the recurrence relation for $y_{n+2}$.",
+    proof_tag: "Asked 5x in GTU External",
+    topper_tip:
+      "Choose $v$ as the polynomial factor (like $x^2$) whenever possible so $v_3, v_4, \\dots = 0$ and the sum terminates after 3 terms.",
+    is_must_do: true,
+    is_locked: false,
+  },
+
+  // BE01000021 — Programming for Problem Solving (Sem 1): 1 sample IMP
+  {
+    id: 17,
+    subject_code: "BE01000021",
+    type: "IMP",
+    unit: 3,
+    question:
+      "Differentiate Call by Value vs Call by Reference in C with a swap(a, b) program.",
+    answer:
+      "• **Call by Value:** Passes a copy of variable values; changes inside the function do **not** affect caller variables.\n• **Call by Reference:** Passes memory addresses using pointers (`&a`, `*x`); changes inside the function modify the original caller variables.\n\n```c\nvoid swap(int *x, int *y) {\n  int temp = *x;\n  *x = *y;\n  *y = temp;\n}\n```",
+    proof_tag: "Asked 5x in GTU External",
+    topper_tip:
+      "Draw the two stack memory boxes showing original addresses (`1000`, `1004`) alongside the pointer arrow — examiners award full 7 marks for clean memory diagrams.",
     is_must_do: true,
     is_locked: false,
   },
