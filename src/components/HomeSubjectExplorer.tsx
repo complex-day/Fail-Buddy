@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { FilterX, Plus } from "lucide-react";
 import type { Subject } from "@/lib/supabase";
 import SubjectCard from "@/components/SubjectCard";
+import SendLetterToggle from "@/components/SendLetterToggle";
 import UploadMaterialModal from "@/components/UploadMaterialModal";
 
 interface HomeSubjectExplorerProps {
@@ -114,42 +115,46 @@ export default function HomeSubjectExplorer({
 
   return (
     <section aria-label="GTU Subjects" className="mt-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        {semesters.length > 0 && (
-          <div
-            className="inline-flex flex-wrap rounded-xl bg-slate-200/70 p-1"
-            role="group"
-            aria-label="Filter by semester"
-          >
-            {semesters.map((semester) => {
-              const isActive = activeSemester === semester;
-              return (
-                <button
-                  key={semester}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => handleSelectSemester(semester)}
-                  className={`min-h-[44px] rounded-lg px-3.5 py-2 font-mono text-xs transition cursor-pointer ${
-                    isActive
-                      ? "bg-white text-slate-900 shadow-xs font-semibold"
-                      : "font-medium text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  Sem {semester}
-                </button>
-              );
-            })}
-          </div>
-        )}
+      <div className="space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {semesters.length > 0 && (
+            <div
+              className="inline-flex flex-wrap rounded-xl bg-slate-200/70 p-1"
+              role="group"
+              aria-label="Filter by semester"
+            >
+              {semesters.map((semester) => {
+                const isActive = activeSemester === semester;
+                return (
+                  <button
+                    key={semester}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => handleSelectSemester(semester)}
+                    className={`min-h-[44px] rounded-lg px-3.5 py-2 font-mono text-xs transition cursor-pointer ${
+                      isActive
+                        ? "bg-white text-slate-900 shadow-xs font-semibold"
+                        : "font-medium text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    Sem {semester}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
-        <button
-          type="button"
-          onClick={() => setIsUploadModalOpen(true)}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-emerald-200/90 bg-emerald-50/90 px-3 py-2 text-xs font-semibold text-emerald-800 shadow-2xs hover:bg-emerald-100/80 active:scale-[0.98] transition cursor-pointer"
-        >
-          <Plus className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
-          Upload PYQ / Notes
-        </button>
+          <button
+            type="button"
+            onClick={() => setIsUploadModalOpen(true)}
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-emerald-200/90 bg-emerald-50/90 px-3 py-2 text-xs font-semibold text-emerald-800 shadow-2xs hover:bg-emerald-100/80 active:scale-[0.98] transition cursor-pointer"
+          >
+            <Plus className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
+            Upload PYQ / Notes
+          </button>
+        </div>
+
+        <SendLetterToggle />
       </div>
 
       {showBranchFilter && (

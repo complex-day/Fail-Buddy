@@ -34,6 +34,32 @@ export type Contribution = {
   created_at?: string;
 };
 
+export type DevLetterCategory =
+  | "REQUEST_SUBJECT"
+  | "BUG"
+  | "FEEDBACK"
+  | "APPRECIATION";
+
+export type DevLetter = {
+  id: number;
+  student_name: string;
+  category: DevLetterCategory;
+  message: string;
+  page_path: string;
+  is_read: boolean;
+  created_at: string;
+};
+
+export type DevLetterInsert = {
+  id?: number;
+  student_name?: string;
+  category: DevLetterCategory;
+  message: string;
+  page_path?: string;
+  is_read?: boolean;
+  created_at?: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -61,6 +87,12 @@ export type Database = {
         Row: Contribution;
         Insert: Contribution;
         Update: Partial<Contribution>;
+        Relationships: [];
+      };
+      dev_letters: {
+        Row: DevLetter;
+        Insert: DevLetterInsert;
+        Update: Partial<DevLetterInsert>;
         Relationships: [];
       };
     };
